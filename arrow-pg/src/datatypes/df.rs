@@ -4,6 +4,7 @@ use std::sync::Arc;
 use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, NaiveTime, Timelike};
 use datafusion::arrow::datatypes::{DataType, Date32Type};
 use datafusion::arrow::record_batch::RecordBatch;
+use datafusion::common::metadata::ScalarAndMetadata;
 use datafusion::common::ParamValues;
 use datafusion::prelude::*;
 use datafusion::scalar::ScalarValue;
@@ -283,5 +284,10 @@ where
         }
     }
 
-    Ok(ParamValues::List(deserialized_params))
+    Ok(ParamValues::List(
+        deserialized_params
+            .into_iter()
+            .map(ScalarAndMetadata::from)
+            .collect(),
+    ))
 }

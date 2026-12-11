@@ -190,6 +190,10 @@ where
                 }
             }
         }
+        Set::SetSessionAuthorization(..) => {
+            // ignore SET SESSION AUTHORIZATION
+            return Some(Ok(Response::Execution(Tag::new("SET"))));
+        }
         Set::SetTimeZone {
             local: false,
             value,
